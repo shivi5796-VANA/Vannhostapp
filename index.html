@@ -377,7 +377,15 @@ const CARE = [
  {id:'c-can',n:'Watering Can · 1.5 L',pr:299,ic:'can',col:'#2c7a80',d:'Long spout reaches the back of shelves and hangers.'},
  {id:'c-stand',n:'Iron Plant Stand · 3 tier',pr:1299,ic:'stand',col:'#2b2b2b',d:'Holds three medium pots in one corner.'},
  {id:'c-pebbles',n:'White Pebbles · 1 kg',pr:149,ic:'pebbles',col:'#e8e4dc',d:'Top dressing that keeps soil cool and gnats away.'},
- {id:'c-moss',n:'Coir Moss Stick · 2 ft',pr:199,ic:'stick',col:'#8a6a3a',d:'Support pole for monstera, money plant and philodendron.'}
+ {id:'c-moss',n:'Coir Moss Stick · 2 ft',pr:199,ic:'stick',col:'#8a6a3a',d:'Support pole for monstera, money plant and philodendron.'},
+ {id:'c-diy-tubes',n:'Test-tube Fridge Magnet Kit · 3 tubes',pr:299,ic:'tubes',col:'#2E7D32',diy:1,d:'3 unbreakable plastic tubes on a magnetic strip, 3 money plant cuttings, jute and name tags.'},
+ {id:'c-diy-rack',n:'Hanging Test-tube Rack · 5 tubes',pr:449,ic:'rack',col:'#a8743f',diy:1,d:'Wooden strip with 5 plastic tubes and jute rope. Turns any window into a cutting nursery.'},
+ {id:'c-diy-kulhad',n:'Kulhad Succulent Kit · 4 kulhads',pr:399,ic:'kulhad',col:'#b5552f',diy:1,d:'4 clay kulhads, succulent mix, white pebbles, jade cuttings, jute bows and tags.'},
+ {id:'c-diy-jar',n:'Jar Garden Kit',pr:549,ic:'jar',col:'#8fbfb0',diy:1,d:'Wide glass jar, pebbles, charcoal, potting mix, moss and two baby plants.'},
+ {id:'c-diy-koke',n:'Kokedama Kit · 2 balls',pr:399,ic:'koke',col:'#5d7a3a',diy:1,d:'Kokedama soil mix, sheet moss, jute twine and 2 money plant or syngonium plants.'},
+ {id:'c-diy-coco',n:'Coconut Shell Planter Kit · 2 shells',pr:299,ic:'coco',col:'#6b4523',diy:1,d:'2 cleaned coconut shells with drainage holes, jute hangers, potting mix and 2 plants.'},
+ {id:'c-diy-seed',n:'Seed Paper Card Kit · 10 cards',pr:249,ic:'seedcard',col:'#efe4cf',diy:1,d:'Paper pulp with marigold seeds, a mould and 10 envelopes. Makes cards that grow.'},
+ {id:'c-diy-herb',n:'Windowsill Herb Kit · 3 herbs',pr:349,ic:'herb',col:'#2E7D32',diy:1,d:'Tray with 3 pots, potting mix, and dhaniya, methi and tulsi seeds.'}
 ];
 
 /* ---------- Tag & label dictionaries ---------- */
@@ -984,6 +992,8 @@ function care(cp,o={}){
   const c=cp.col,[nm,qty]=cp.n.split(' · ');let g=`<ellipse cx="100" cy="248" rx="60" ry="6" fill="#000" opacity=".1"/>`;
   const lbl=(x,y,w,h,s)=>{const L=wrapWords(nm,Math.round(w/(s*.52)));let t=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${f(w*.1)}" fill="#fbf7ee"/>`+vnEn(x+w*.18,y+h*.07,w*.64,INK);
     L.forEach((l,i)=>t+=txt(x+w/2,y+h*.56+i*s*1.15,fit(l,s,w*.9),'#24322a',l,{w:800}));if(qty)t+=`<rect x="${f(x+w*.26)}" y="${f(y+h*.79)}" width="${f(w*.48)}" height="${f(s*1.35)}" rx="${f(s*.6)}" fill="${INK}"/>`+txt(x+w/2,y+h*.79+s*1.02,s*.86,'#F4EEE2',qty,{w:700});return t};
+  const HL=(x,y,s,a,col)=>`<path d="M0 0C-5 -5 -11 -2 -10 5C-8 10 -2 12 0 16C2 12 8 10 10 5C11 -2 5 -5 0 0Z" fill="${col}" transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${s})"/>`;
+  const TUBE=(x,y,h)=>`<rect x="${x-8}" y="${y}" width="16" height="${h}" rx="8" fill="#ffffff" fill-opacity=".6" stroke="#aebfc4" stroke-width="1.5"/><rect x="${x-6.5}" y="${f(y+h*.35)}" width="13" height="${f(h*.62)}" rx="6.5" fill="#bfe3f0" opacity=".85"/><path d="M${x} ${y+h-9}l-4 6M${x} ${y+h-9}l3 7M${x} ${y+h-11}l-5 2" stroke="#efe6cf" stroke-width="1.4" fill="none"/><path d="M${x} ${y+h-9}C${x-2} ${f(y+h*.5)} ${x+3} ${y+10} ${x+1} ${y-26}" stroke="#4f8f3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`+HL(x+1,y-30,1.05,205,'#3f8f3a')+HL(x-1,y-14,.95,125,'#5aa64a')+HL(x+2,y+2,.85,230,'#4f9a45');
   switch(cp.ic){
   case'bag':g+=`<path d="M56 70Q100 58 144 70L152 244H48Z" fill="${c}"/><path d="M56 70Q100 58 144 70L146 92Q100 82 54 92Z" fill="${tone(c,.15)}"/>${lbl(62,112,76,92,9.5)}`;break;
   case'bottle':g+=`<rect x="72" y="112" width="56" height="132" rx="14" fill="${c}"/><rect x="86" y="92" width="28" height="24" fill="#2b2b2b"/><path d="M80 70H124V96H86Z" fill="#3a3a3a"/><path d="M124 74H142V82H124Z" fill="#3a3a3a"/><path d="M96 96L88 124" stroke="#555" stroke-width="5"/>${lbl(77,140,46,76,6.4)}`;break;
@@ -992,7 +1002,30 @@ function care(cp,o={}){
   case'can':g+=`<rect x="54" y="120" width="88" height="110" rx="16" fill="${c}"/><path d="M142 150L184 98" stroke="${c}" stroke-width="10" stroke-linecap="round"/><ellipse cx="186" cy="96" rx="8" ry="5" fill="${tone(c,-.2)}"/><path d="M68 120Q98 70 128 120" stroke="${tone(c,-.15)}" stroke-width="9" fill="none"/><rect x="62" y="140" width="10" height="70" rx="5" fill="#fff" opacity=".2"/>`+vnEn(70,156,58,'#F4EEE2')+(qty?txt(99,206,9,'#F4EEE2',qty,{w:700,op:.85}):'');break;
   case'stand':g+=`<path d="M60 240L80 70M140 240L120 70M66 190H134M72 140H128M78 92H122" stroke="${c}" stroke-width="5" fill="none"/>`;for(const[y,x]of[[190,100],[140,100],[92,100]])g+=`<path d="M${x-18} ${y-24}H${x+18}L${x+13} ${y}H${x-13}Z" fill="#c8693f"/>`+leaf(x,y-24,20,8,-30,'#3f8f3a')+leaf(x,y-24,20,8,30,'#4f9a45');g+=hangTag(126,92,12);break;
   case'pebbles':{g+=`<path d="M40 180Q100 250 160 180Z" fill="#c8693f"/>`;const r=rng(9);for(let i=0;i<34;i++){const x=56+r()*88,y=150+r()*34;g+=`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(7+r()*4)}" ry="${f(5+r()*2)}" fill="${['#f5f2ec','#e3ddd2','#cfc8bc'][i%3]}"/>`}g+=vnEn(80,188,40,'#F4EEE2');break}
-  case'stick':g+=`<rect x="88" y="36" width="24" height="206" rx="10" fill="${c}"/>`;for(let y=48;y<236;y+=10)g+=`<path d="M90 ${y}l20 4" stroke="${tone(c,-.25)}" stroke-width="2"/>`;g+=hangTag(110,58,10);break}
+  case'stick':g+=`<rect x="88" y="36" width="24" height="206" rx="10" fill="${c}"/>`;for(let y=48;y<236;y+=10)g+=`<path d="M90 ${y}l20 4" stroke="${tone(c,-.25)}" stroke-width="2"/>`;g+=hangTag(110,58,10);break
+  case'tubes':g+=`<rect x="30" y="16" width="140" height="232" rx="16" fill="#e8eef0" stroke="#cfd9dc" stroke-width="2"/><rect x="150" y="36" width="8" height="74" rx="4" fill="#c4ced2"/><rect x="44" y="104" width="112" height="14" rx="5" fill="${c}"/>`+TUBE(66,112,88)+TUBE(100,112,88)+TUBE(134,112,88);break;
+  case'rack':g+=`<path d="M40 98L100 26L160 98" stroke="#b38a55" stroke-width="3" fill="none"/><circle cx="100" cy="24" r="5" fill="none" stroke="#8a6a3a" stroke-width="2"/><rect x="28" y="94" width="144" height="18" rx="5" fill="${c}"/><rect x="28" y="106" width="144" height="6" rx="3" fill="${tone(c,-.2)}"/>`;for(const x of[46,73,100,127,154])g+=TUBE(x,108,78);break;
+  case'kulhad':for(const[x,yb,s]of[[52,244,1],[148,244,1],[100,226,1.12]]){const w1=24*s,w2=17*s,h=50*s;
+    for(const[a,l]of[[-65,15],[-32,18],[0,20],[32,18],[65,15]])g+=leaf(x,yb-h-2,l*s,8*s,a,a?'#5f9e4a':'#4f8f3a');
+    g+=`<path d="M${f(x-w1)} ${f(yb-h)}H${f(x+w1)}L${f(x+w2)} ${yb}H${f(x-w2)}Z" fill="${c}"/><ellipse cx="${x}" cy="${f(yb-h)}" rx="${f(w1)}" ry="${f(5*s)}" fill="${tone(c,.18)}"/><ellipse cx="${x}" cy="${f(yb-h+1)}" rx="${f(w1-5)}" ry="${f(3*s)}" fill="#f3efe6"/><path d="M${f(x-w1+4)} ${f(yb-h*.55)}Q${x} ${f(yb-h*.4)} ${f(x+w1-4)} ${f(yb-h*.55)}" stroke="#d6b98a" stroke-width="2" fill="none"/>`}break;
+  case'jar':{g+=`<rect x="42" y="66" width="116" height="178" rx="28" fill="#e9f4f1" fill-opacity=".8" stroke="${tone(c,-.15)}" stroke-width="3"/><path d="M45 214Q100 222 155 214V222Q155 241 130 241H70Q45 241 45 222Z" fill="#cfc8bc"/>`;const r=rng(4);for(let i=0;i<26;i++)g+=`<ellipse cx="${f(52+r()*96)}" cy="${f(220+r()*16)}" rx="${f(4+r()*3)}" ry="${f(3+r()*2)}" fill="${['#e3ddd2','#bdb5a8','#f5f2ec'][i%3]}"/>`;
+    g+=`<path d="M45 204Q100 210 155 204V214Q100 222 45 214Z" fill="#3a3a3a"/><path d="M45 170Q100 160 155 170V204Q100 210 45 204Z" fill="#6b4a35"/>`;for(const a of[-50,-20,10,40])g+=leaf(80,170,26,10,a,'#3f8f3a');for(const a of[-35,0,35])g+=leaf(122,170,20,12,a,'#5aa64a');
+    g+=`<path d="M48 170Q70 160 92 168Q112 158 152 170Q100 176 48 170Z" fill="#6f9b3a"/><rect x="56" y="48" width="88" height="22" rx="8" fill="#d9e7e3" stroke="${tone(c,-.15)}" stroke-width="2.5"/><rect x="54" y="86" width="8" height="110" rx="4" fill="#fff" opacity=".55"/>`;break}
+  case'koke':{g+=`<path d="M100 14L62 140M100 14L138 140M100 14V120" stroke="#b38a55" stroke-width="2.4" fill="none"/><circle cx="100" cy="12" r="5" fill="none" stroke="#8a6a3a" stroke-width="2"/><circle cx="100" cy="182" r="56" fill="${c}"/>`;const r=rng(5);for(let i=0;i<40;i++)g+=`<circle cx="${f(58+r()*84)}" cy="${f(142+r()*80)}" r="${f(1.5+r()*2)}" fill="${tone(c,r()>.5?.18:-.18)}"/>`;
+    for(const a of[0,55,-55])g+=`<ellipse cx="100" cy="182" rx="56" ry="17" fill="none" stroke="#d6b98a" stroke-width="2.2" transform="rotate(${a} 100 182)"/>`;
+    for(const[a,s,col]of[[-62,1.5,'#3f8f3a'],[-24,1.75,'#4f9a45'],[24,1.6,'#3f8f3a'],[62,1.4,'#5aa64a'],[0,1.55,'#2f7a32']])g+=HL(100,130,s,180+a,col);break}
+  case'coco':{g+=`<path d="M46 150L100 30L154 150" stroke="#b38a55" stroke-width="2.4" fill="none"/><circle cx="100" cy="28" r="5" fill="none" stroke="#8a6a3a" stroke-width="2"/>`;
+    for(const[a,l]of[[-80,20],[80,20],[-55,26],[55,26],[-25,30],[25,30],[0,34]])g+=leaf(100,150,l,9,a,Math.abs(a)%50?'#4f9a45':'#3f8f3a');
+    g+=`<path d="M38 150Q40 232 100 236Q160 232 162 150Z" fill="${c}"/>`;for(let i=0;i<9;i++)g+=`<path d="M${52+i*12} 162Q${50+i*12} 196 ${60+i*10} 226" stroke="${tone(c,-.25)}" stroke-width="2" fill="none" opacity=".6"/>`;
+    g+=`<ellipse cx="100" cy="150" rx="62" ry="13" fill="#efe6d2"/><ellipse cx="100" cy="151" rx="54" ry="9" fill="#5a3e2b"/>`;break}
+  case'seedcard':{g+=`<g transform="rotate(-8 100 150)"><rect x="34" y="96" width="132" height="92" rx="6" fill="#c9a06a"/><path d="M34 100L100 146L166 100" stroke="#b38a55" stroke-width="2" fill="none"/></g><g transform="rotate(6 100 160)"><rect x="40" y="118" width="124" height="100" rx="6" fill="${c}" stroke="#dccdb0" stroke-width="1.5"/>`;const r=rng(7);for(let i=0;i<40;i++)g+=`<ellipse cx="${f(48+r()*108)}" cy="${f(126+r()*84)}" rx="${f(1.2+r()*1.6)}" ry="${f(.8+r())}" fill="${['#7a5a3a','#3a2718','#d9a13a'][i%3]}"/>`;
+    for(let i=0;i<10;i++){const a=i*36*Math.PI/180;g+=`<circle cx="${f(102+9*Math.cos(a))}" cy="${f(152+9*Math.sin(a))}" r="6.5" fill="#F9C84A"/>`}g+=`<circle cx="102" cy="152" r="5" fill="#e0901f"/>`+txt(102,196,12,INK,'बीज · Grow me',{w:800})+`</g>`;break}
+  case'herb':{g+=`<path d="M26 206H174L166 240H34Z" fill="#a8743f"/><rect x="26" y="200" width="148" height="10" rx="3" fill="#bf8a52"/>`;
+    for(const[x,kind,lab]of[[58,'d','DHANIYA'],[100,'m','METHI'],[142,'t','TULSI']]){
+      if(kind==='d')for(const[a,l]of[[-40,22],[-12,26],[14,24],[40,20]]){const ex=x+Math.sin(a*Math.PI/180)*l,ey=176-Math.cos(a*Math.PI/180)*l;g+=`<path d="M${x} 176L${f(ex)} ${f(ey)}" stroke="#4f8f3a" stroke-width="1.6"/><circle cx="${f(ex)}" cy="${f(ey)}" r="5.5" fill="#5aa64a"/><circle cx="${f(ex-4)}" cy="${f(ey+3)}" r="4" fill="#4f9a45"/>`}
+      else if(kind==='m')for(const a of[-50,-25,0,25,50])g+=leaf(x,176,20,9,a,'#6aa84f');
+      else{g+=`<path d="M${x} 176V138" stroke="#5b6b3a" stroke-width="2"/>`+leaf(x,166,18,9,-55,'#3f7f3a')+leaf(x,166,18,9,55,'#3f7f3a')+leaf(x,152,14,7,-45,'#4a8a3f')+leaf(x,152,14,7,45,'#4a8a3f')+leaf(x,140,10,5,0,'#5a9a45')}
+      g+=`<path d="M${x-18} 172H${x+18}L${x+14} 204H${x-14}Z" fill="#c0643b"/><rect x="${x-20}" y="168" width="40" height="7" rx="2" fill="#a9532f"/>`+txt(x,226,7.5,'#F4EEE2',lab,{w:800,ls:.6})}break}}
   return svg(g,'0 0 200 260',o);
 }
 
